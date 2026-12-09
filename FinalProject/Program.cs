@@ -1,3 +1,6 @@
+using FinalProject.Models;
+using Microsoft.EntityFrameworkCore;
+
 namespace FinalProject;
 
 public class Program
@@ -5,6 +8,9 @@ public class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+        builder.Services.AddDbContext<FinalsDatabaseContext>(options => options.UseSqlServer(connectionString));
 
         // Add services to the container.
         builder.Services.AddControllersWithViews();
