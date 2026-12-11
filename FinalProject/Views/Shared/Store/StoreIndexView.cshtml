@@ -1,0 +1,31 @@
+@model List<StoreItem>
+
+<h2>Admin Store Panel</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<a asp-action="GoToStoreAddView">Add New Item</a>
+
+<div class="col-sm-10">
+    <table class="table table-bordered table-striped mt-2">
+        <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Item Price</th>
+            <th class="w-25"></th>
+            <th class="w-25"></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (StoreItem item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price.ToString("C2")</td>
+                <td><button btn-style="primary" asp-action="ToGoStoreEditView">Edit</button></td>
+                <td><button btn-style="primary" asp-action="StoreIndexEdit">Delete</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
