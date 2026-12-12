@@ -1,0 +1,33 @@
+@model StoreItem
+
+<h2>Edit Store Item</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="PerformStoreEdit" method="post">
+    <input type="hidden" asp-for="StoreItemId"/>
+    <div class="form-group">
+        <label asp-for="Name">Name:</label>
+        <input asp-for="Name" class="form-control">
+        <div class="col-sm-6">
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description">Description:</label>
+        <input asp-for="Description" class="form-control">
+        <div class="col-sm-6">
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="form-group">
+        <label asp-for="Price">Price:</label>
+        <input asp-for="Price" class="form-control">
+        <div class="col-sm-6">
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+    </div>
+    <br/>
+    <button btn-style="primary">Save Changes</button>
+    <a asp-action="StoreIndex" class="btn btn-primary">Cancel</a>
+</form>

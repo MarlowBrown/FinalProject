@@ -1,0 +1,9 @@
+@model StoreItem
+
+<h2>Confirm Deletion</h2>
+<h3>@Model.Name - @Model.Price.ToString("C2")</h3>
+<form asp-action="PerformStoreDelete" method="post">
+    <input type="hidden" asp-for="@Model.StoreItemId"/>
+    <button type="submit" class="btn btn-primary">Delete</button>
+    <a asp-action="StoreIndex" class="btn btn-primary">Cancel</a>
+</form>
