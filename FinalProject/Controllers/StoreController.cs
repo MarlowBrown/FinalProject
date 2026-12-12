@@ -22,6 +22,7 @@ public class StoreController : Controller
         return View("Store/StoreAddView");
     }
 
+    [HttpPost]
     public IActionResult PerformStoreAdd([Bind("Name,Description,Price")] StoreItem storeItem)
     {
         if (ModelState.IsValid)
@@ -38,25 +39,53 @@ public class StoreController : Controller
     }
 
     [HttpGet]
-    public IActionResult GoToStoreEditView()
+    public IActionResult GoToStoreEditView(int id)
     {
-        throw new NotImplementedException();
+        StoreItem? storeItem = _context.StoreItems.Find(id);
+        if (storeItem == null)
+        {
+            throw new NullReferenceException("Id of store item not found in database");
+        }
+
+        return View("Store/StoreEditView", storeItem!);
+    }  
+
+    [HttpPut]
+    public IActionResult PerformStoreEdit(StoreItem storeItem)
+    {
+        if (ModelState.IsValid)
+        {
+            _context.StoreItems.Update(storeItem);
+            _context.SaveChanges();
+        }
+
+        return RedirectToAction("StoreIndex");
     }
 
-    public IActionResult PerformStoreEdit()
+    [HttpGet]
+    public IActionResult GoToStoreDeleteView(int id)
     {
-        throw new NotImplementedException();
+        StoreItem? storeItem = _context.StoreItems.Find(id);
+        if (storeItem == null)
+        {
+            throw new NullReferenceException("Id of store item not found in database");
+        }
+
+        return View("Store/StoreDeleteView", storeItem!);
     }
 
-    [HttpDelete]
-    public IActionResult GoToStoreDeleteView()
+    [HttpPost]
+    public IActionResult PerformStoreDelete(int storeItemId)
     {
-        throw new NotImplementedException();
-    }
-
-    public IActionResult PerformStoreDelete()
-    {
-        throw new NotImplementedException();
+        StoreItem? storeItem = _context.StoreItems.Find(storeItemId);
+        if (storeItem == null)
+        {
+            throw new NullReferenceException("Id of store item not found in database");
+        }
+        
+        _context.StoreItems.Remove(storeItem);
+        _context.SaveChanges();
+        return RedirectToAction("StoreIndex");
     }
     
 }

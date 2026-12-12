@@ -22,8 +22,8 @@
             <tr>
                 <td>@item.Name</td>
                 <td>@item.Price.ToString("C2")</td>
-                <td><button btn-style="primary" asp-action="ToGoStoreEditView">Edit</button></td>
-                <td><button btn-style="primary" asp-action="StoreIndexEdit">Delete</button></td>
+                <td><a asp-action="GoToStoreEditView" asp-route-id="@item.StoreItemId">Edit</a></td>
+                <td><a asp-action="GoToStoreDeleteView" asp-route-id="@item.StoreItemId">Delete</a></td>
             </tr>
         }
         </tbody>
