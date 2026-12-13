@@ -19,7 +19,7 @@ public class User
     [Required]
     [MaxLength(20)]
     public required string UserName { get; set; }
-    
+    public string Username { get; internal set; }
     [Required]
     [MaxLength(20)]
     public required string Password { get; set; }
