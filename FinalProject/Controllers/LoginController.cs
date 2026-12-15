@@ -18,15 +18,15 @@ public class LoginController : Controller
 
     // POST: Process login
     [HttpPost]
-    public IActionResult Login(string username, string password)
+    public IActionResult Login([Bind] UserLogin userLogin)
     {
-        var user = _context.Users.SingleOrDefault(
-            u => u.Username == username && u.Password == password);
-
-        if (user != null)
+        IQueryable<User> userLoginQuery = _context.Users.Where(u => u.UserName == userLogin.Username 
+                                                                    && u.Password == userLogin.Password);
+        
+        if (userLoginQuery.Count() == 1) // Don't care if there are users with double accounts for the time being.
             return RedirectToAction("Index", "Home"); // Success
 
         ViewBag.Error = "Invalid username or password";
-        return View(); // Fail
+        return View("LoginView"); // Fail
     }
 }
