@@ -5,7 +5,7 @@ using FinalProject.Models;
 
 namespace FinalProject.Controllers;
 
-[Authorize]
+
 public class HomeController : Controller
 {
     public IActionResult Index()

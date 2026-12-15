@@ -1,32 +1,32 @@
 ﻿using FinalProject.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+
+namespace FinalProject.Controllers;
 
 public class LoginController : Controller
 {
     private readonly FinalsDatabaseContext _context;
 
+    public LoginController(FinalsDatabaseContext context) => _context = context;
+    
     // GET: Login form
-    public IActionResult Login()
+    [HttpGet]
+    public IActionResult Index()
     {
-        return View();
+        return View("LoginView");
     }
 
     // POST: Process login
     [HttpPost]
-    public IActionResult Login(string username, string password)
+    public IActionResult Login([Bind] UserLogin userLogin)
     {
-        var user = _context.Users.SingleOrDefault(
-            u => u.Username == username && u.Password == password);
-
-        if (user != null)
+        IQueryable<User> userLoginQuery = _context.Users.Where(u => u.UserName == userLogin.Username 
+                                                                    && u.Password == userLogin.Password);
+        
+        if (userLoginQuery.Count() == 1) // Don't care if there are users with double accounts for the time being.
             return RedirectToAction("Index", "Home"); // Success
 
         ViewBag.Error = "Invalid username or password";
-        return View(); // Fail
+        return View("LoginView"); // Fail
     }
-}
-
-internal class ApplicationDbContext
-{
 }
