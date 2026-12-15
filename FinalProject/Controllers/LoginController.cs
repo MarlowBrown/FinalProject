@@ -1,15 +1,19 @@
 ﻿using FinalProject.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+
+namespace FinalProject.Controllers;
 
 public class LoginController : Controller
 {
     private readonly FinalsDatabaseContext _context;
 
+    public LoginController(FinalsDatabaseContext context) => _context = context;
+    
     // GET: Login form
-    public IActionResult Login()
+    [HttpGet]
+    public IActionResult Index()
     {
-        return View();
+        return View("LoginView");
     }
 
     // POST: Process login
@@ -25,8 +29,4 @@ public class LoginController : Controller
         ViewBag.Error = "Invalid username or password";
         return View(); // Fail
     }
-}
-
-internal class ApplicationDbContext
-{
 }
