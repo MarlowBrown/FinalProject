@@ -1,0 +1,27 @@
+﻿@model List<StoreItem>
+@{
+    ViewData["Title"] = "Shop Products";
+}
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Item Price</th>
+            <th class="w-25"> Description</th>
+            <th class="w-25"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td><a asp-controller="?" asp-action="?">Add To Cart</a></td> <!--Needs a Controller and action route-->
+            </tr>
+        }
+    </tbody>
+</table>

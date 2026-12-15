@@ -87,5 +87,12 @@ public class StoreController : Controller
         _context.SaveChanges();
         return RedirectToAction("StoreIndex");
     }
-    
+
+
+
+    [HttpGet]
+    public IActionResult ItemListView()
+    {
+        return View("Store/ItemListView",_context.StoreItems.ToList());
+    }
 }
