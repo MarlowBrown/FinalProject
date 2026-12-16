@@ -5,7 +5,7 @@ using FinalProject.Models;
 
 namespace FinalProject.Controllers;
 
-
+// TODO: Remove this!
 public class HomeController : Controller
 {
     public IActionResult Index()
