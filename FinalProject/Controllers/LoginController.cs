@@ -32,6 +32,7 @@ public class LoginController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Login([Bind("Username,Password")] UserLogin userLogin)
     {
+        /*
         // Validation for user login
         if (!ModelState.IsValid)
         {
@@ -52,6 +53,7 @@ public class LoginController : Controller
             
             return RedirectToAction("Index", "Store"); // Success
         }
+        */
 
         ViewBag.Error = "Invalid username or password";
         return View("LoginView"); // Fail
