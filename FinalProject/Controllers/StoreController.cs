@@ -15,4 +15,13 @@ public class StoreController : Controller
     {
         return View("Store/ItemListView",_context.StoreItems.ToList());
     }
+
+    [HttpPost]
+    public IActionResult Logout()
+    {
+        StoredCookies storedCookies = new StoredCookies(HttpContext.Response.Cookies);
+        storedCookies.RemoveLoginFromCookies();
+
+        return RedirectToAction("Index", "Login");
+    }
 }
