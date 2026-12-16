@@ -24,7 +24,19 @@ public class StoreController : Controller
 
         return RedirectToAction("Index", "Login");
     }
-    
-    //[HttpPost]
-    //public IActionResult 
+
+    [HttpPost]
+    public IActionResult AddItemToCart([Bind("StoreItemId,Name,Description,Price")] StoreItem storeItem)
+    {
+        // Load session, get the current items, and then add a new item
+        StoreSession storeSession = new StoreSession(HttpContext.Session);
+
+        List<StoreItem> storeItems = storeSession.GetStoreItems();
+        storeItems.Add(storeItem);
+        
+        storeSession.SetStoreItems(storeItems);
+
+        // Refresh the page (maybe change in the future??
+        return RedirectToAction("Index");
+    }
 }

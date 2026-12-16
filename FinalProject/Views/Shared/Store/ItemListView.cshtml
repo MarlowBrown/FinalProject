@@ -3,8 +3,6 @@
     ViewData["Title"] = "Shop Products";
 }
 
-
-
 <header>
     <h1>General Store</h1>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
@@ -17,6 +15,7 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     @{
+                        StoreSession storeSession = new StoreSession(Context.Session);
                         StoredCookies storedCookies = new StoredCookies(Context.Request.Cookies);
                         User? user = storedCookies.GetLoginCookie();
                         if (user != null)
@@ -33,6 +32,8 @@
                                 </li>
                             }
                         }
+                        
+                        
                     }
                 </ul>
             </div>
@@ -56,7 +57,16 @@
                 <td>@item.Name</td>
                 <td>@item.Name</td>
                 <td>@item.Description</td>
-                <td><a asp-controller="Store" asp-action="?">Add To Cart</a></td>
+                <td>
+                    <form asp-action="AddItemToCart" asp-controller="Store">
+                        <input type="hidden" name="StoreItemId" value="@item.StoreItemId"/>
+                        <input type="hidden" name="Name" value="@item.Name"/>
+                        <input type="hidden" name="Description" value="@item.Description"/>
+                        <input type="hidden" name="Price" value="@item.Price"/>
+                        
+                        <button type="submit" class="btn btn-sm btn-primary">Add To Cart</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>

@@ -1,22 +1,31 @@
-﻿@{
+﻿@model UserLogin
+
+@{
     ViewData["Title"] = "Login";
 }
 
 <h1>Login</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
 <form asp-action="Login" method="post">
-    <div>
-        <label>Username:</label>
-        <input type="text" name="username" />
+    <div class="form-group">
+        <label asp-for="Username">Username:</label>
+        <input asp-for="Username" class="form-control">
+        <div class="col-sm-6">
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
     </div>
-    <div>
-        <label>Password:</label>
-        <input type="password" name="password" />
-    </div>
-    <div>
-        <button type="submit">Login</button>
+    <div class="form-group">
+        <label asp-for="Password">Password:</label>
+        <input type="password" asp-for="Password" class="form-control">
+        <div class="col-sm-6">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
     </div>
     @if (ViewBag.Error != null)
     {
         <div style="color:red">@ViewBag.Error</div>
     }
+    <button type="submit">Login</button>
 </form>

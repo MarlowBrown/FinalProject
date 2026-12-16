@@ -42,6 +42,8 @@ public class Program
 
         app.UseSession();
         
+        // TODO: Add routing in the form of editing store items
+        
         app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Login}/{action=Index}/{id?}")

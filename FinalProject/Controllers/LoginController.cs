@@ -30,8 +30,14 @@ public class LoginController : Controller
 
     // POST: Process login
     [HttpPost]
-    public IActionResult Login([Bind] UserLogin userLogin)
+    public IActionResult Login([Bind("Username,Password")] UserLogin userLogin)
     {
+        // Validation for user login
+        if (!ModelState.IsValid)
+        {
+            return View("LoginView");
+        }
+        
         IQueryable<User> userLoginQuery = _context.Users.Where(u => u.UserName == userLogin.Username 
                                                                     && u.Password == userLogin.Password);
         
