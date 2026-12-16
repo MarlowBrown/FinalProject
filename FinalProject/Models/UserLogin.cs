@@ -9,6 +9,7 @@ namespace FinalProject.Models
         public required string Username { get; set; }
         
         [Required(ErrorMessage = "You need to enter in a valid password")]
+        [DataType(DataType.Password)]
         public required string Password { get; set; }
     }
 }

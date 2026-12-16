@@ -44,7 +44,7 @@ public class StoreConfigurationController : Controller
         StoreItem? storeItem = _context.StoreItems.Find(id);
         if (storeItem == null)
         {
-            throw new NullReferenceException("Id of store item not found in database");
+            return NotFound();
         }
 
         return View("Store/StoreEditView", storeItem!);
@@ -68,7 +68,7 @@ public class StoreConfigurationController : Controller
         StoreItem? storeItem = _context.StoreItems.Find(id);
         if (storeItem == null)
         {
-            throw new NullReferenceException("Id of store item not found in database");
+            return NotFound();
         }
 
         return View("Store/StoreDeleteView", storeItem!);
@@ -80,7 +80,7 @@ public class StoreConfigurationController : Controller
         StoreItem? storeItem = _context.StoreItems.Find(storeItemId);
         if (storeItem == null)
         {
-            throw new NullReferenceException("Id of store item not found in database");
+            return NotFound();
         }
         
         _context.StoreItems.Remove(storeItem);
