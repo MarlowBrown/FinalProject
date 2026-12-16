@@ -16,7 +16,7 @@ public class Program
         builder.Services.AddSession(options =>
         {
             options.IdleTimeout = TimeSpan.FromSeconds(60 * 20); // 20 minutes
-            options.Cookie.HttpOnly = false;
+            options.Cookie.HttpOnly = true;
             options.Cookie.IsEssential = true;
         });
         
