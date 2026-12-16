@@ -19,6 +19,16 @@ public class Program
             options.Cookie.HttpOnly = true;
             options.Cookie.IsEssential = true;
         });
+        builder.Services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(policy =>
+            {
+                policy.WithOrigins("http://localhost:5162")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod();
+                // TODO: Add the name of the azure web app domain here.
+            });
+        });
         
         // Add services to the container.
         builder.Services.AddControllersWithViews();
@@ -35,6 +45,8 @@ public class Program
 
         app.UseHttpsRedirection();
         app.UseRouting();
+
+        app.UseCors();
 
         app.UseAuthorization();
 

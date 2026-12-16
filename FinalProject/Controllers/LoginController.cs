@@ -13,7 +13,6 @@ public class LoginController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        
         // Check if our login cookie is not expired
         // if expired, show login screen,
         // if not, write to session and proceed to the store view.
@@ -30,6 +29,7 @@ public class LoginController : Controller
 
     // POST: Process login
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Login([Bind("Username,Password")] UserLogin userLogin)
     {
         // Validation for user login

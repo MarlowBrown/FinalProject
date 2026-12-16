@@ -17,6 +17,7 @@ public class StoreController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Logout()
     {
         StoredCookies storedCookies = new StoredCookies(HttpContext.Response.Cookies);
@@ -26,6 +27,7 @@ public class StoreController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult AddItemToCart([Bind("StoreItemId,Name,Description,Price")] StoreItem storeItem)
     {
         // Load session, get the current items, and then add a new item
