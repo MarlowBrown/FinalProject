@@ -1,4 +1,5 @@
 using FinalProject.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinalProject.Controllers;
@@ -7,8 +8,13 @@ public class StoreController : Controller
 {
 
     private readonly FinalsDatabaseContext _context;
+    private readonly SignInManager<ApplicationUser> _signInManager;
 
-    public StoreController(FinalsDatabaseContext context) => _context = context;
+    public StoreController(FinalsDatabaseContext context, SignInManager<ApplicationUser> signInManager)
+    {
+        _context = context;
+        _signInManager = signInManager;
+    }
     
     [HttpGet]
     public IActionResult Index()
@@ -18,11 +24,9 @@ public class StoreController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Logout()
+    public async Task<IActionResult> Logout()
     {
-        StoredCookies storedCookies = new StoredCookies(HttpContext.Response.Cookies);
-        storedCookies.RemoveLoginFromCookies();
-
+        await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Login");
     }
 

@@ -16,24 +16,20 @@
                 <ul class="navbar-nav flex-grow-1">
                     @{
                         StoreSession storeSession = new StoreSession(Context.Session);
-                        StoredCookies storedCookies = new StoredCookies(Context.Request.Cookies);
-                        User? user = storedCookies.GetLoginCookie();
-                        if (user != null)
+                        if (User.Identity?.IsAuthenticated ?? false)
                         {
                             <li class="nav-item">
                                 <form asp-action="Logout" asp-controller="Store">
                                     <button btn-style="submit">Logout</button>
                                 </form>
                             </li>
-                            if (user.IsAdmin)
+                            if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">
                                     <a asp-controller="StoreConfiguration" asp-action="StoreIndex">Admin Page</a>
                                 </li>
                             }
-                        }
-                        
-                        
+                        }                
                     }
                 </ul>
             </div>

@@ -25,8 +25,10 @@ public class Program
 
         builder.Services.ConfigureApplicationCookie(options =>
         {
+            /*
             options.LoginPath = "/Account/Login";
             options.AccessDeniedPath = "/Account/AccessDenied";
+            */
             options.ExpireTimeSpan = TimeSpan.FromHours(1);
             options.SlidingExpiration = true;
             options.Cookie.HttpOnly = true;
@@ -55,7 +57,7 @@ public class Program
         builder.Services.AddControllersWithViews();
 
         var app = builder.Build();
-
+        
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())
         {
@@ -85,4 +87,5 @@ public class Program
 
         app.Run();
     }
+    
 }

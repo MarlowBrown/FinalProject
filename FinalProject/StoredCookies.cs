@@ -6,7 +6,8 @@ namespace FinalProject;
 public class StoredCookies
 {
 
-    private const string loginCookieKey = "login";
+    // We don't need cookeis for login as the IdentityManager/SigninManger handles it
+    // I guess we keep cookies for other stuff.
     
     private IRequestCookieCollection _requestCookies { get; set; }
     private IResponseCookies _responseCookies { get; set; }
@@ -20,40 +21,5 @@ public class StoredCookies
     {
         _responseCookies = responseCookies;
     }
-
-    public void SetLoginCookie(User user)
-    {
-        CookieOptions options = new CookieOptions
-        {
-            Expires = DateTime.Now.AddHours(1)
-        };
-        string serializedString = JsonSerializer.Serialize(user);
-        _responseCookies.Append(loginCookieKey, serializedString, options);
-    }
-
-    public User? GetLoginCookie()
-    {
-        // Check first if we have a login cookie
-        if (!_requestCookies.ContainsKey(loginCookieKey))
-        {
-            return null;
-        }
-        
-        try
-        {
-            return JsonSerializer.Deserialize<User>(_requestCookies[loginCookieKey]!);
-        }
-        catch (Exception e)
-        {
-            // Unable to deserialize
-            return null;
-        }
-    }
-
-    public void RemoveLoginFromCookies()
-    {
-        _responseCookies.Delete(loginCookieKey);
-    }
-    
     
 }
