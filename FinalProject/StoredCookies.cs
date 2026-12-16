@@ -25,7 +25,7 @@ public class StoredCookies
     {
         CookieOptions options = new CookieOptions
         {
-            Expires = DateTime.Now.AddMinutes(3)
+            Expires = DateTime.Now.AddHours(1)
         };
         string serializedString = JsonSerializer.Serialize(user);
         _responseCookies.Append(loginCookieKey, serializedString, options);

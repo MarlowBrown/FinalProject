@@ -5,6 +5,15 @@
 
 <h1>General Store</h1>
 
+@{
+    StoredCookies storedCookies = new StoredCookies(Context.Request.Cookies);
+    User? user = storedCookies.GetLoginCookie();
+    if (user != null && user.IsAdmin)
+    {
+        <a asp-controller="StoreConfiguration" asp-action="StoreIndex">Admin Page</a>
+    }
+}
+
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
