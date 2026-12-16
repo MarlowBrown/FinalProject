@@ -12,6 +12,14 @@ public class Program
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
         builder.Services.AddDbContext<FinalsDatabaseContext>(options => options.UseSqlServer(connectionString));
 
+        builder.Services.AddMemoryCache();
+        builder.Services.AddSession(options =>
+        {
+            options.IdleTimeout = TimeSpan.FromSeconds(60 * 20); // 20 minutes
+            options.Cookie.HttpOnly = false;
+            options.Cookie.IsEssential = true;
+        });
+        
         // Add services to the container.
         builder.Services.AddControllersWithViews();
 
@@ -31,6 +39,9 @@ public class Program
         app.UseAuthorization();
 
         app.MapStaticAssets();
+
+        app.UseSession();
+        
         app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Login}/{action=Index}/{id?}")

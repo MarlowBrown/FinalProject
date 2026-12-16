@@ -24,4 +24,7 @@ public class StoreController : Controller
 
         return RedirectToAction("Index", "Login");
     }
+    
+    //[HttpPost]
+    //public IActionResult 
 }
