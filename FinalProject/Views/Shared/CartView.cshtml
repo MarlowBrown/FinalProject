@@ -1,17 +1,23 @@
 @model FinalProject.Models.CartLogic.Cart
 
+<h2>Price: @(@Model.GetTotalPrice())</h2>
 <table class="table table-bordered table-striped">
     <thead>
     <tr>
         <th>Item Name</th>
         <th>Item Quantity</th>
-        <th class="w-25"></th>
     </tr>
     </thead>
     <tbody>
+    
     @{
-        
+        foreach (KeyValuePair<StoreItem, int> kvPair in @Model.GetItems())
+        {
+            <tr>
+                <td>@kvPair.Key.Name</td>
+                <td>Quantity: @kvPair.Value</td>
+            </tr>
+        }
     }
-
     </tbody>
 </table>

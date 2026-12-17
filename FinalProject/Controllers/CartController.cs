@@ -5,20 +5,12 @@ namespace FinalProject.Controllers;
 
 public class CartController : Controller
 {
-
-    private StoreSession _storeSession;
-
-    public CartController()
-    {
-        _storeSession = new StoreSession(HttpContext.Session);
-    }
-
+    
     [HttpGet]
     public IActionResult GoToCartView()
     {
-        return View("CartView", new Cart(_storeSession.GetStoreItems()));
+        StoreSession storeSession = new StoreSession(HttpContext.Session);
+        return View("CartView", new Cart(storeSession.GetStoreItems()));
     }
-
-
-
+    
 }

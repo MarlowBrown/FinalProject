@@ -30,7 +30,7 @@
                                 </li>
                             }
                         }
-                        <button btn-style="primary" asp-controller="" asp-action="">Cart (@(storeSession.GetStoreItems().Count))</button>
+                        <a asp-controller="Cart" asp-action="GoToCartView">Cart (@(storeSession.GetStoreItems().Count))</a>
                     }
                 </ul>
             </div>
