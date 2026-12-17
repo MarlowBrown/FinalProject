@@ -1,9 +1,13 @@
 using FinalProject.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinalProject.Controllers;
 
+[Route("store")]
+[Route("store/items")]
+[Authorize]
 public class StoreController : Controller
 {
 
@@ -29,7 +33,7 @@ public class StoreController : Controller
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Login");
     }
-
+   
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult AddItemToCart([Bind("StoreItemId,Name,Description,Price")] StoreItem storeItem)
