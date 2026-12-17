@@ -50,6 +50,9 @@ public class Program
                 policy.WithOrigins("http://localhost:5162")
                     .AllowAnyHeader()
                     .AllowAnyMethod();
+                policy.WithOrigins("https://cis174final-dyevcbbsdaeveuaj.westus3-01.azurewebsites.net")
+                    .AllowAnyMethod()
+                    .AllowAnyMethod();
                 // TODO: Add the name of the azure web app domain here.
             });
         });
