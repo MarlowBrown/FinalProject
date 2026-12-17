@@ -29,7 +29,8 @@
                                     <a asp-controller="StoreConfiguration" asp-action="StoreIndex">Admin Page</a>
                                 </li>
                             }
-                        }                
+                        }
+                        <button btn-style="primary" asp-controller="Cart" asp-action="GoToCartView">Cart (@(storeSession.GetStoreItems().Count))</button>
                     }
                 </ul>
             </div>
