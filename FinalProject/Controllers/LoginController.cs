@@ -1,4 +1,5 @@
-﻿using FinalProject.Models;
+﻿using System.Diagnostics;
+using FinalProject.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +10,8 @@ public class LoginController : Controller
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
 
-    public LoginController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+    public LoginController(UserManager<ApplicationUser> userManager, 
+        SignInManager<ApplicationUser> signInManager)
     {
         _userManager = userManager;
         _signInManager = signInManager;
@@ -31,7 +33,6 @@ public class LoginController : Controller
     
     // POST: Process login
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login([Bind("Username,Password")] UserLogin userLogin)
     {
         // Validation for user login
@@ -50,4 +51,57 @@ public class LoginController : Controller
         ViewBag.Error = "Invalid username or password";
         return View("LoginView"); // Fail
     }
+
+    [HttpGet]
+    public IActionResult GoToRegistrationView()
+    {
+        return View("RegistrationPage");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Register([Bind] UserRegistration registration)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View("RegistrationPage");
+        }
+
+        ApplicationUser applicationUser = new ApplicationUser()
+        {
+            UserName = registration.Username,
+            FirstName = registration.FirstName,
+            LastName = registration.LastName,
+        };
+        
+        // Register user and then sign in user
+        var creationResult = await _userManager.CreateAsync(applicationUser, registration.Password);
+
+        if (!creationResult.Succeeded)
+        {
+            return ThrowErrorView();
+        }
+        
+        var roleResult = await _userManager.AddToRoleAsync(applicationUser, "User");
+
+        if (!roleResult.Succeeded)
+        {
+            return ThrowErrorView();
+        }
+        
+        var signInResult = await _signInManager.PasswordSignInAsync(registration.Username, registration.Password, 
+            true, false);
+        
+        if (!signInResult.Succeeded)
+        {
+            ThrowErrorView();
+        }
+        
+        return RedirectToAction("Index", "Store");
+    }
+
+    private IActionResult ThrowErrorView()
+    {
+        return View("Error", new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+    
 }
