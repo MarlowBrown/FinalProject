@@ -1,6 +1,6 @@
 @model FinalProject.Models.CartLogic.Cart
 
-<h2>Price: @(@Model.GetTotalPrice())</h2>
+<h2>Price: @(@Model.GetTotalPrice().ToString("C2"))</h2>
 <table class="table table-bordered table-striped">
     <thead>
     <tr>
