@@ -5,8 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FinalProject.Controllers;
 
-[Route("store")]
-[Route("store/items")]
+
 [Authorize]
 public class StoreController : Controller
 {
@@ -21,13 +20,14 @@ public class StoreController : Controller
     }
     
     [HttpGet]
+    [Route("store")]
+    [Route("store/items")]
     public IActionResult Index()
     {
         return View("Store/ItemListView",_context.StoreItems.ToList());
     }
 
     [HttpPost]
-    
     public async Task<IActionResult> Logout()
     {
         await _signInManager.SignOutAsync();

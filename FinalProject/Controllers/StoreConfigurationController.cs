@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 namespace FinalProject.Controllers;
 
 [Authorize(Roles = "Admin")]
-[ValidateAntiForgeryToken]
 public class StoreConfigurationController : Controller
 {
 
@@ -26,7 +25,6 @@ public class StoreConfigurationController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public IActionResult PerformStoreAdd([Bind("Name,Description,Price")] StoreItem storeItem)
     {
         if (ModelState.IsValid)
@@ -55,7 +53,6 @@ public class StoreConfigurationController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public IActionResult PerformStoreEdit(StoreItem storeItem)
     {
         if (ModelState.IsValid)
@@ -80,7 +77,6 @@ public class StoreConfigurationController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public IActionResult PerformStoreDelete(int storeItemId)
     {
         StoreItem? storeItem = _context.StoreItems.Find(storeItemId);
