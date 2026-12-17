@@ -1,8 +1,10 @@
 using FinalProject.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FinalProject.Controllers;
 
+[Authorize(Roles = "Admin")]
 [ValidateAntiForgeryToken]
 public class StoreConfigurationController : Controller
 {
@@ -50,9 +52,9 @@ public class StoreConfigurationController : Controller
         }
 
         return View("Store/StoreEditView", storeItem!);
-    }  
+    }
 
-    [HttpPut]
+    [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult PerformStoreEdit(StoreItem storeItem)
     {
