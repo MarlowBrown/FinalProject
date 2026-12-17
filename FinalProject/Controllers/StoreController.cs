@@ -26,6 +26,24 @@ public class StoreController : Controller
     {
         return View("Store/ItemListView",_context.StoreItems.ToList());
     }
+    
+    [HttpGet]
+    [Route("api/store/items")]
+    public IActionResult ApiGetItems()
+    {
+        return Ok(_context.StoreItems.ToList());
+    }
+
+    [HttpGet]
+    [Route("api/store/items/{id}")]
+    public IActionResult ApiGetItem(int id)
+    {
+        var item = _context.StoreItems.Find(id);
+        if (item == null)
+            return NotFound();
+
+        return Ok(item);
+    }
 
     [HttpPost]
     public async Task<IActionResult> Logout()
@@ -35,7 +53,6 @@ public class StoreController : Controller
     }
    
     [HttpPost]
-    
     public IActionResult AddItemToCart([Bind("StoreItemId,Name,Description,Price")] StoreItem storeItem)
     {
         // Load session, get the current items, and then add a new item
